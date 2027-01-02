@@ -1,0 +1,10 @@
+[application]
+name = "LUMEN"
+default_platform = "android"
+
+[bundle]
+identifier = "app.lumen.cinema"
+publisher = "LUMEN"
+category = "Entertainment"
+short_description = "LUMEN — кинотеатр в вашем кармане"
+long_description = "Смотрите фильмы и сериалы в приложении LUMEN."
