@@ -23,6 +23,8 @@ jobs:
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
 
       - name: Install Dioxus CLI
         run: cargo install dioxus-cli --version 0.7.0 --locked
@@ -42,14 +44,15 @@ jobs:
       - name: Build Android release
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
-        run: dx build --platform android --release
+          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
+        run: dx bundle --platform android --release --package-types apk
 
       - name: Upload build output
         uses: actions/upload-artifact@v4
         with:
           name: lumen-android-build
           path: |
-            target/dx/lumen/release/android/app/app/build/outputs/apk/**/*.apk
+            target/dx/lumen/bundle/**/*.apk
             target/dx/lumen/release/android/**/*.apk
           if-no-files-found: warn
           retention-days: 14
