@@ -47,6 +47,7 @@ fn App() -> Element {
     let mut season = use_signal(|| 1usize);
 
     let active_film = FILMS[selected().min(FILMS.len() - 1)].clone();
+    let active_title = active_film.title.to_string();
     let filtered: Vec<Film> = FILMS.iter()
         .filter(|f| f.title.to_lowercase().contains(&search().to_lowercase()))
         .cloned()
@@ -126,7 +127,7 @@ fn App() -> Element {
                         button {
                             class: "btn btn-secondary favorite-button",
                             onclick: move |_| {
-                                let title = active_film.title.to_string();
+                                let title = active_title.clone();
                                 if favorites().contains(&title) {
                                     favorites.set(favorites().into_iter().filter(|x| x != &title).collect());
                                 } else {
