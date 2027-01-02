@@ -14,6 +14,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: lumen-android-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,6 +29,9 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      - name: Cache Rust build files
+        uses: Swatinem/rust-cache@v2
 
       - name: Install Dioxus CLI
         run: cargo install dioxus-cli --version 0.7.0 --locked
@@ -47,12 +54,15 @@ jobs:
       - name: Build Android release
         run: dx bundle --platform android --release --package-types apk
 
-      - name: Upload build output
+      - name: Verify APK was generated
+        shell: bash
+        run: |
+          find target -type f -name "*.apk" -print -quit | grep -q . || { echo "APK was not generated"; exit 1; }
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: lumen-android-build
-          path: |
-            target/dx/lumen/bundle/**/*.apk
-            target/dx/lumen/release/android/**/*.apk
-          if-no-files-found: warn
-          retention-days: 14
+          name: lumen-android-apk
+          path: target/**/*.apk
+          if-no-files-found: error
+          retention-days: 30
