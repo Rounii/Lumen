@@ -1,0 +1,19 @@
+[package]
+name = "lumen"
+version = "0.1.0"
+edition = "2021"
+description = "LUMEN — a cinematic streaming app for Android, built with Rust"
+
+[dependencies]
+dioxus = { version = "0.7", features = ["mobile"] }
+
+[features]
+default = ["mobile"]
+mobile = ["dioxus/mobile"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
