@@ -9,6 +9,7 @@ enum Page {
     Favorites,
     Profile,
     Detail,
+    Player,
     Settings,
     Login,
     Register,
@@ -66,8 +67,8 @@ fn App() -> Element {
                                 h1 { "Северный ветер" }
                                 p { class: "meta", "2026 · Приключения · 2 ч 04 мин" }
                                 div { class: "actions",
-                                    button { class: "btn btn-primary", onclick: move |_| { selected.set(0); page.set(Page::Detail); }, "▶ Смотреть" }
-                                    button { class: "btn btn-secondary", onclick: move |_| { selected.set(0); page.set(Page::Detail); }, "Трейлер" }
+                                    button { class: "btn btn-primary", onclick: move |_| { selected.set(0); page.set(Page::Player); }, "▶ Смотреть" }
+                                    button { class: "btn btn-secondary", onclick: move |_| { selected.set(0); page.set(Page::Player); }, "Трейлер" }
                                 }
                             }
                         }
@@ -121,8 +122,8 @@ fn App() -> Element {
                         p { class: "meta", "{active_film.year} · {active_film.genre} · {active_film.duration}" }
                         p { class: "description", "{active_film.description}" }
                         div { class: "actions",
-                            button { class: "btn btn-primary", "▶ Смотреть" }
-                            button { class: "btn btn-secondary", "Трейлер" }
+                            button { class: "btn btn-primary", onclick: move |_| page.set(Page::Player), "▶ Смотреть" }
+                            button { class: "btn btn-secondary", onclick: move |_| page.set(Page::Player), "Трейлер" }
                         }
                         button {
                             class: "btn btn-secondary favorite-button",
@@ -151,6 +152,19 @@ fn App() -> Element {
                                 }
                             }
                         }
+                    }
+                },
+                Page::Player => rsx! {
+                    div { class: "page player-page",
+                        button { class: "back", onclick: move |_| page.set(Page::Detail), "← Назад к фильму" }
+                        div { class: "player-surface",
+                            div { class: "player-mark", "L" }
+                            strong { "{active_film.title}" }
+                            p { "Видеоплеер LUMEN" }
+                            span { class: "player-note", "Источник видео пока не подключён" }
+                        }
+                        h2 { "Воспроизведение" }
+                        p { class: "muted", "Это экран плеера. Подключение легального видеоисточника и управление воспроизведением будут добавлены отдельным этапом." }
                     }
                 },
                 Page::Profile => rsx! {
