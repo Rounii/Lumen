@@ -56,7 +56,7 @@ jobs:
           echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
 
       - name: Build Android release
-        run: dx bundle --android --release --package-types apk
+        run: dx bundle --android --release
 
       - name: Verify APK was generated
         shell: bash
